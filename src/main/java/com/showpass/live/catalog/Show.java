@@ -76,10 +76,6 @@ public class Show {
         return this.status;
     }
 
-    public ShowStatus changeStatus(ShowStatus newStatus) {
-        this.status = newStatus;
-        return this.status;
-    }
 
     @Override
     public boolean equals(Object o) {

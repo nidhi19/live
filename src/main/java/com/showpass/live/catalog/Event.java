@@ -65,7 +65,7 @@ public final class Event {
         private final EventType eventType;
         private String language = "English";
         private AgeRating ageRating = AgeRating.UA;
-        private Duration duration = Duration.ofMinutes(60);
+        private Duration duration = Duration.ofMinutes(120);
         private Set<String> tags = new HashSet<>();
 
         private Builder(String title, EventType eventType) {
