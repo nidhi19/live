@@ -55,6 +55,10 @@ public final class Event {
         return title;
     }
 
+    public String getId() {
+        return id;
+    }
+
     public static final class Builder {
         private final String id = "EV-" + ID_GENERATOR.getNextId();
         private final String title;

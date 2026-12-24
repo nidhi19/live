@@ -8,25 +8,25 @@ import java.util.Objects;
 
 public class Show {
 
-    private final Long id;
-    private final Long eventId;
-    private final Long venueId;
+    private final String id;
+    private final String eventId;
+    private final String venueId;
     private final LocalDateTime startTime;
     private final LocalDateTime endTime;
-    private final ShowStatus status;
-    private final PricingRule pricingRule;
+    private ShowStatus status;
+    private PricingRule pricingRule;
 
     private static final IDGenerator ID_GENERATOR = new IDGenerator();
 
 
-    public Show(Long eventId, Long venueId, LocalDateTime startTime,
-                LocalDateTime endTime, ShowStatus status, PricingRule pricingRule) {
-        this.id = ID_GENERATOR.getNextId();
+    public Show(String eventId, String venueId, LocalDateTime startTime,
+                LocalDateTime endTime, PricingRule pricingRule) {
+        this.id = "SH-" + ID_GENERATOR.getNextId();
         this.eventId = eventId;
         this.venueId = venueId;
         this.startTime = startTime;
         this.endTime = endTime;
-        this.status = status;
+        this.status = ShowStatus.SCHEDULED;
         this.pricingRule = pricingRule;
     }
 
@@ -59,16 +59,26 @@ public class Show {
         return startTime;
     }
 
-    public Long getVenueId() {
+    public String getVenueId() {
         return venueId;
     }
 
-    public Long getEventId() {
+    public String getEventId() {
         return eventId;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
+    }
+
+    public ShowStatus cancel() {
+        this.status = ShowStatus.CANCELLED;
+        return this.status;
+    }
+
+    public ShowStatus changeStatus(ShowStatus newStatus) {
+        this.status = newStatus;
+        return this.status;
     }
 
     @Override

@@ -6,15 +6,15 @@ import com.showpass.live.utils.IDGenerator;
 import java.util.Objects;
 
 public class Venue {
-    private final Long id;
+    private final String id;
     private final String name;
     private final String city;
     private static final IDGenerator ID_GENERATOR = new IDGenerator();
 
 
-    public Venue(String city, String name) {
+    public Venue(String name, String city) {
         this.city = city;
-        this.id = ID_GENERATOR.getNextId();
+        this.id = "VN-" + ID_GENERATOR.getNextId();
         this.name = name;
     }
 
@@ -22,7 +22,7 @@ public class Venue {
         return city;
     }
 
-    public Long getId() {
+    public String getId() {
         return id;
     }
 
